@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Website Perpustakaan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="beranda.html">📚 Perpustakaan</a>
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="beranda.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link active" href="transaksi.html">Transaksi</a></li>
+            <li class="nav-item"><a class="nav-link" href="profil.html">Profil</a></li>
+            <li class="nav-item"><a class="nav-link" href="#" onclick="logout()">Logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <!-- FORM TRANSAKSI -->
+    <div class="card p-4 shadow mb-4">
+        <h4>Form Peminjaman Buku</h4>
+        <form id="formTransaksi">
+            <div class="mb-2">
+                <label class="form-label">Nama Peminjam</label>
+                <input type="text" id="nama" class="form-control" required>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label">Judul Buku</label>
+                <input type="text" id="buku" class="form-control" required>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label">Tanggal Pinjam</label>
+                <input type="date" id="pinjam" class="form-control" required>
+            </div>
+
+            <div class="mb-2">
+                <label class="form-label">Tanggal Kembali</label>
+                <input type="date" id="kembali" class="form-control" required>
+            </div>
+
+            <button class="btn btn-primary mt-2">Simpan Transaksi</button>
+        </form>
+    </div>
+
+    <!-- TABEL TRANSAKSI -->
+    <div class="card p-4 shadow">
+        <h4>Data Transaksi</h4>
+        <table class="table table-bordered table-striped mt-2">
+            <thead class="table-dark">
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>Judul Buku</th>
+                    <th>Pinjam</th>
+                    <th>Kembali</th>
+                </tr>
+            </thead>
+            <tbody id="tabelTransaksi"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<footer class="bg-primary text-white text-center p-3 mt-5">
+    © 2026 Perpustakaan Digital
+</footer>
+
+<!-- SCRIPT -->
+<script>
+if (localStorage.getItem("login") !== "true") {
+    window.location.href = "index.html";
+}
+
+function logout(){
+    localStorage.removeItem("login");
+    window.location.href = "index.html";
+}
+
+let data = JSON.parse(localStorage.getItem("transaksi")) || [];
+
+function tampilkan(){
+    tabelTransaksi.innerHTML = "";
+    data.forEach((t, i) => {
+        tabelTransaksi.innerHTML += `
+            <tr>
+                <td>${i + 1}</td>
+                <td>${t.nama}</td>
+                <td>${t.buku}</td>
+                <td>${t.pinjam}</td>
+                <td>${t.kembali}</td>
+            </tr>
+        `;
+    });
+}
+
+document.getElementById("formTransaksi").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    data.push({
+        nama: nama.value,
+        buku: buku.value,
+        pinjam: pinjam.value,
+        kembali: kembali.value
+    });
+
+    localStorage.setItem("transaksi", JSON.stringify(data));
+    tampilkan();
+    this.reset();
+});
+
+tampilkan();
+</script>
+
+</body>
+</html>
